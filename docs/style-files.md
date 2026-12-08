@@ -32,6 +32,7 @@
     - [5.3.1 アカンパニメントパートのMIDIセクションの打ち込み](#531-midi)
     - [5.3.2 CASMセクションの作成と編集](#532-casm)
     - [5.3.3 CASMセクションの保存とバックアップ](#533-casm)
+- [参考文献](#_3)
 
 ---
 
@@ -629,3 +630,9 @@ CASMセクションをバックアップするには、CASMセクションを編
 [^94]: 複数の入力チャンネルで1つの出力チャンネルを指定し、それぞれの入力チャンネルで異なるミュート設定にすれば、判定コードに合わせて複雑な分岐をするパートを作ることができる[【11-20】](http://els01stylefile.music.coocan.jp/Stagea_Style/Stagea_Style_P1120a.htm)。特定のコードの時だけアカンパニメントをプログラムチェンジを含めてまるっきり変更するといった積極的な使い方もできる[【17-3】](http://els01stylefile.music.coocan.jp/Stagea_Style/P1703.htm)。
 
 [^95]: もちろん、の通りに番号が振られているので、覚えていれば番号指定でも構わない。
+
+---
+
+## 参考文献
+
+ヤマハ ELS-02C 仕様[^108]<https://jp.yamaha.com/products/musical_instruments/keyboards/electone/els-02c/specs.html#product-tabs> MIDI 入門<https://jp.yamaha.com/files/download/other_assets/6/315426/midi_basics_ja_v10a.pdf> MIDI1.0 規格書 <http://amei.or.jp/midistandardcommittee/MIDIspcj.html> ELS-02/ELS-02C/ELS-02X MIDIリファレンス <https://jp.yamaha.com/files/download/other_assets/7/331457/els02_ja_mr_a0.pdf> 藤本健の “DTMステーション” 94年にヤマハが宣戦布告。XG規格とMU80でDTM全面戦争勃発 <https://www.dtmstation.com/archives/51957752.html> ASCII.jp ローランドとヤマハ、MIDIデータの互換性向上で相互協力 <https://ascii.jp/elem/000/000/319/319916/> General MIDI -Wikipedia <https://ja.wikipedia.org/wiki/General_MIDI> 偏ったDTM用語辞典 General MIDIとは<https://www.g200kg.com/jp/docs/dic/generalmidi.html> コントロールチェンジ一覧表 <http://quelque.sakura.ne.jp/midi_cc.html> わくわくのわくみん <https://wakmin.blog.fc2.com/blog-entry-11.html> XG仕様書 <https://jp.yamaha.com/files/download/other_assets/0/321740/xg_v135_j.pdf> Dr.青山のXG解体新書 <https://jp.yamaha.com/files/download/other_assets/9/321739/read_aoyama.pdf> XG楽曲データ製作の指針 <https://jp.yamaha.com/files/download/other_assets/6/321756/xgsongdata.pdf> CSP-170/CSP-150 データリスト <https://jp.yamaha.com/files/download/other_assets/3/1101213/csp170_ja_dl_a0.pdf> スタイル入門講座 <http://els01stylefile.music.coocan.jp/> Peter Wierzba Style Files – Description <http://www.wierzba.homepage.t-online.de/stylefiles.htm> YAMAHA Keyboard – style CASM Format <http://www.jososoft.dk/yamaha/articles/style2_2.htm> ELA-1 Data List <https://my.yamaha.com/files/download/other_assets/8/1590748/ela1_en_zh_dl_a0.pdf> ヤマハ PSR-SX600 Refernce Manual <https://jp.yamaha.com/files/download/other_assets/0/1346910/psrsx600_ja_rm_b0.pdf> All that I know about Electone files <http://serge45.free.fr/electone/texte.htm#b00evt> ヤマハ クラビノーバ CVP-109/107/105 取扱説明書 <https://jp.yamaha.com/files/download/other_assets/4/314934/CVP109J1.PDF> ELECTONE STAGEA ELS-02 ELS-02C ELS-02X 取扱説明書 <https://jp.yamaha.com/files/download/other_assets/0/803680/els02_ja_om_g0.pdf> 初心者になるための耳コピMIDI講座 <http://mimikopi.nomaki.jp/> STAGEAとPC編曲の連携 <https://kodack64.github.io/sound/manual/index.html> MIDI 1.0 電気的仕様改訂 <http://amei.or.jp/midistandardcommittee/Recommended_Practice/ca33-j.pdf> TLP552 データシート <https://toshiba.semicon-storage.com/jp/semiconductor/product/isolators-solid-state-relays/detail.TLP552.html> USB MIDI Breath Controller – Hackaday.io <https://hackaday.io/project/161678-usb-midi-breath-controller>

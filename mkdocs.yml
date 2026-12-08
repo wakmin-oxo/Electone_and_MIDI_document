@@ -40,4 +40,3 @@ nav:
   - はじめに: index.md
   - MIDIデータの基礎知識とXGサポート: midi-and-xg.md
   - スタイルファイルの作り方: style-files.md
-  - Arduinoを用いたMIDIデバイス製作: arduino-midi.md
