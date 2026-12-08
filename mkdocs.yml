@@ -40,4 +40,5 @@ nav:
   - はじめに: index.md
   - MIDIデータの基礎知識: midi-basics.md
   - XGサポートの作り方: xg-support.md
-  - スタイルファイルの作り方: style-files.md
+  - スタイルファイルの作り方（ドラム）: style-drums.md
+  - スタイルファイルの作り方（アカンパニメント）: style-accompaniment.md
