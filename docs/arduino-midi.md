@@ -2,25 +2,25 @@
 
 ## 目次
 
-- [Arduinoを用いたMIDIデバイス製作](#arduinomidi_1)
-  - [Arduinoの基礎](#arduino)
-    - [Arduinoとは](#arduino_1)
-    - [Arduinoボード](#arduino_2)
-    - [Arduino言語](#arduino_3)
-    - [Arduino始めの一歩　Lチカ](#arduino-l)
-    - [Arduinoとシリアル通信](#arduino_4)
-  - [MIDI ソフトウェア設計 (Arduino MIDI Library)](#midi-arduino-midi-library)
-  - [MIDI ハードウェア設計](#midi)
-    - [MIDI OUT](#midi-out)
-    - [MIDI IN](#midi-in)
-  - [電子電気回路部品の紹介](#_1)
-  - [フォン端子とその他のインターフェース](#_2)
-    - [フォン端子](#_3)
-    - [その他のインターフェース](#_4)
+- [6 Arduinoを用いたMIDIデバイス製作](#6-arduinomidi)
+  - [6.1 Arduinoの基礎](#61-arduino)
+    - [6.1.1 Arduinoとは](#611-arduino)
+    - [6.1.2 Arduinoボード](#612-arduino)
+    - [6.1.3 Arduino言語](#613-arduino)
+    - [6.1.4 Arduino始めの一歩　Lチカ](#614-arduino-l)
+    - [6.1.5 Arduinoとシリアル通信](#615-arduino)
+  - [6.2 MIDI ソフトウェア設計 (Arduino MIDI Library)](#62-midi-arduino-midi-library)
+  - [6.3 MIDI ハードウェア設計](#63-midi)
+    - [6.3.1 MIDI OUT](#631-midi-out)
+    - [6.3.2 MIDI IN](#632-midi-in)
+  - [6.4 電子電気回路部品の紹介](#64)
+  - [6.5 フォン端子とその他のインターフェース](#65)
+    - [6.5.1 フォン端子](#651)
+    - [6.5.2 その他のインターフェース](#652)
 
 ---
 
-## Arduinoを用いたMIDIデバイス製作
+## 6 Arduinoを用いたMIDIデバイス製作
 
 この章ではMIDIデバイスの製作に役立つArduinoの説明と、回路設計に関する簡単な説明を与える。ただし、Arduinoの文法等に関する詳細な解説はしない。
 
@@ -46,13 +46,13 @@
 
 
 
-### Arduinoの基礎
+### 6.1 Arduinoの基礎
 
-#### Arduinoとは
+#### 6.1.1 Arduinoとは
 
 **Arduino**はマイコンの一種で、ArduinoボードにArduino言語を書き込んで使う。Arduinoができることは単純で、せいぜい「電圧の値を読む」「電圧を出力する」「計算する」ことしかできない。しかし、それらを組み合わせれば、大いに役立つデバイスを工夫次第で作ることができる。Arduino開発環境であるArduino IDEは、[公式サイト](https://www.arduino.cc/en/software)[^96]から無料でダウンロードできる。
 
-#### Arduinoボード
+#### 6.1.2 Arduinoボード
 
 Arduino公式が出しているハードウェアにはいくつか種類がある。以下に代表的なArduinoボードを紹介する。
 
@@ -74,7 +74,7 @@ Arduino公式が出しているハードウェアにはいくつか種類があ�
 
 Arduinoはオープンソースであり、ハードウェアに関しても多くの互換品が出回っている。私は最初の1台だけ公式のArduino UNOを購入し、あとは全て互換品を使っている。初めてArduinoを勉強しようとする人は、AmazonなどでArduino初心者キットを手に入れるのが良いと思う。
 
-#### Arduino言語
+#### 6.1.3 Arduino言語
 
 Arduino言語はC/C++言語をベースにしている。本稿を読みすすめるのに必要なArduinoに特有の知識を列挙する。Arduino言語についての詳細は、本稿以外で勉強してほしい。
 
@@ -84,11 +84,13 @@ Arduino言語はC/C++言語をベースにしている。本稿を読みすす�
 
 - Arduinoボードには入出力用ピンが複数存在し、`setup( )`の中でそれらのピンを入力で使うのか、出力で使うのかを宣言する。
 
-#### Arduino始めの一歩　Lチカ
+#### 6.1.4 Arduino始めの一歩　Lチカ
 
 流石に外部サイトに投げっぱなしでは読者が興味を持たないと思ったので、本稿でも簡単に解説をする。Arduinoの雰囲気を感じ取ってもらいたい。
 
 次はArduino言語におけるHello World的なスケッチであり、Blinkと呼ばれる。日本では「Lチカ」（LEDチカチカの略？）と呼ばれる。Arduino IDEのSample Sketchから見ることができる。
+
+**ソース3: Lチカ**
 
 ```
 void setup() {
@@ -107,7 +109,7 @@ void loop() {
 
 5行目から最後までが`loop( )`関数であり、`digitalWrite( )`関数と`delay( )`関数が並んでいる。`digitalWrite( )`関数は、出力に設定されているピンに対してHIGHまたはLOWの電圧をかける関数である。HIGHにした6行目でLEDが点灯し、LOWにした8行目でLEDが消灯する。`delay( )`関数は、引数（単位はミリ秒）の間待機するという関数である。今回は1000ミリ秒($`=`$<!-- -->1秒)待機する。よって、このスケッチを実行すると、LEDが1秒おきに点灯と消灯を繰り返すことになる。
 
-#### Arduinoとシリアル通信
+#### 6.1.5 Arduinoとシリアル通信
 
 **シリアル通信**とは、HIGHまたはLOWの電圧レベルを時間的に連続に変化させることで、情報を送受信する通信である。MIDIがシリアル通信による送受信であるため、ここで簡単に説明する。
 
@@ -116,6 +118,8 @@ Arduino UNOはボードにシリアル通信用入出力ピンを装備してお
 これに対して、シリアル通信用ピンが何らかの理由で使えない時、**SoftwareSerial**ライブラリをインクルードすることで、他のピンをシリアル通信のために代用できる（SoftwareSerialは明示的に宣言しないと使用されない）。しかし、SoftwareSerialはコードによって通信するため、通信が終わるまでその先の処理ができない、割り込みされるとバグる、などの不安定要素がある。MIDIの送受信においては使い物にならないため、MIDI IN/OUTを2セット以上搭載したい場合は、Arduino MEGAなどのボードや、別なマイコンを検討する必要がある。
 
 次のスケッチは、Arduino IDEのSample SketchのGraphである。
+
+**ソース4: Graph**
 
 ```
 void setup() {
@@ -134,13 +138,13 @@ Arduino IDEには「シリアルモニタ」「シリアルプロッタ」とい
 
 `loop( )`内ではA0ピンの電位を`analogRead( )`関数で読んでいる[^99]。`analogRead( )`関数は、アナログ入力ピンへの入力電圧を、5V$`=`$<!-- -->1023、GND$`=`$<!-- -->0として、整数で返す関数である。これを、`Serial.println( )`に渡すことで、シリアル通信でその整数値（改行コードつき）を送信している。`delay(2)`は`analogRead( )`がデジタル値に変換するのにかかる時間を考慮して、安定化のために書いてある。
 
-### MIDI ソフトウェア設計 (Arduino MIDI Library)
+### 6.2 MIDI ソフトウェア設計 (Arduino MIDI Library)
 
 MIDIの通信は、前述のシリアル通信で行われる。ArduinoでMIDIを簡単に送受信するためのライブラリがArduino MIDI Libraryである。インストールから基本的な使い方まで、Arduino MIDI Library の使い方で丁寧に解説されているため、それを熟読してほしい。
 
 非常に簡単に解説すると、MIDIメッセージを読む機械を作りたければ、次のようにすれば良い。「おまじない」を唱えたあと、`setup( )`でハンドラを用意して、`loop( )`で`MIDI.read( )`すれば、用意したハンドラが勝手に呼び出されて、メッセージに対して応答できる。
 
-### MIDI ハードウェア設計
+### 6.3 MIDI ハードウェア設計
 
 MIDIデータに関する処理はArduino MIDI Libraryでできるようになった。次にMIDIのハードウェアのことを考える。
 
@@ -148,31 +152,39 @@ Arduino UNOの場合、[MIDIシールド](https://www.switch-science.com/catalog
 
 MIDI端子には5ピンのDIN（180$`^\circ`$）を用いる。送受信ともソケット（メス端子）を用い、送信側には「MIDI OUT」、受信側には「MIDI IN」と表記しなければならない。また、MIDIの送信側と受信側とでは回路が電気的に絶縁されており、信号はフォトカプラ（別名オプトアイソレーター）というものでやり取りされている。これはLEDと感光素子がセットになっているものであり、送信側の回路は受信側のLEDを駆動し、受信側の回路はLEDの光を信号として得る。
 
-#### MIDI OUT
+#### 6.3.1 MIDI OUT
 
+<a id="figMIDIOUTstd"></a>
 <figure markdown>
 ![MIDI OUTの規格。](images/MIDIOUTstd.png)
-<figcaption>MIDI OUTの規格<span class="citation" data-cites="規格"></span>。</figcaption>
+<figcaption>図29: MIDI OUTの規格<span class="citation" data-cites="規格"></span>。</figcaption>
 </figure>
 
-図<a href="#figMIDIOUTstd" data-reference-type="ref" data-reference="figMIDIOUTstd">20</a>は規格のオプションを取り外した最小構成の回路図である。送信側の電圧が3.3Vの場合と5Vの場合が規格として定められており、どちらを採用するかはArduinoボードの電圧による。Arduino UNOの場合は5Vなので、抵抗$`R_{\mathrm{A}}`$と$`R_{\mathrm{C}}`$はどちらも220$`\Omega`$を使う。3.3Vボードの場合は、$`R_{\mathrm{A}}=33\Omega`$、$`R_{\mathrm{C}}=10\Omega`$とする。
+図<a href="#figMIDIOUTstd">29</a>は規格のオプションを取り外した最小構成の回路図である。送信側の電圧が3.3Vの場合と5Vの場合が規格として定められており、どちらを採用するかはArduinoボードの電圧による。Arduino UNOの場合は5Vなので、抵抗$`R_{\mathrm{A}}`$と$`R_{\mathrm{C}}`$はどちらも220$`\Omega`$を使う。3.3Vボードの場合は、$`R_{\mathrm{A}}=33\Omega`$、$`R_{\mathrm{C}}=10\Omega`$とする。
 
+<a id="figMIDIOUT"></a>
 <figure markdown>
-![実際のMIDI OUT回路。Arduinoとはジャンパワイヤで接続する。3.3Vボードのため、抵抗は33Ωと10Ωである。](images/MIDIOUTshrink-min.png)
-![実際のMIDI OUT回路。Arduinoとはジャンパワイヤで接続する。3.3Vボードのため、抵抗は33Ωと10Ωである。](images/MIDIOUTreal.jpg)
-<figcaption>実際のMIDI OUT回路。Arduinoとはジャンパワイヤで接続する。3.3Vボードのため、抵抗は<span class="math inline">33<em>Ω</em></span>と<span class="math inline">10<em>Ω</em></span>である。</figcaption>
+![ボードが5Vの場合のMIDI OUT回路を真上から見た場合の実体配線図。なお、ボードが3.3Vのときは、3.3V側の抵抗を$33\Omega$にし、TX側の抵抗を$10\Omega$にする。実体配線図はPasSで描いた。](images/MIDIOUTshrink-min.png)
+<figcaption>図30: ボードが5Vの場合のMIDI OUT回路を真上から見た場合の実体配線図。なお、ボードが3.3Vのときは、3.3V側の抵抗を$33\Omega$にし、TX側の抵抗を$10\Omega$にする。実体配線図はPasSで描いた。</figcaption>
 </figure>
 
-また、図<a href="#figMIDIOUT" data-reference-type="ref" data-reference="figMIDIOUT">[figMIDIOUT]</a>はその実体配線図であり、図<a href="#figMIDIOUTreal" data-reference-type="ref" data-reference="figMIDIOUTreal">21</a>はそれを実際にはんだ付けしたものである。必要なものは2個の抵抗だけであり、非常に簡単な回路であるということがわかると思う。
+<a id="figMIDIOUTreal"></a>
+<figure markdown>
+![実際のMIDI OUT回路。Arduinoとはジャンパワイヤで接続する。3.3Vボードのため、抵抗は$33\Omega$と$10\Omega$である。](images/MIDIOUTreal.jpg)
+<figcaption>図31: 実際のMIDI OUT回路。Arduinoとはジャンパワイヤで接続する。3.3Vボードのため、抵抗は$33\Omega$と$10\Omega$である。</figcaption>
+</figure>
 
-#### MIDI IN
+また、図<a href="#figMIDIOUT">30</a>はその実体配線図であり、図<a href="#figMIDIOUTreal">31</a>はそれを実際にはんだ付けしたものである。必要なものは2個の抵抗だけであり、非常に簡単な回路であるということがわかると思う。
 
+#### 6.3.2 MIDI IN
+
+<a id="figMIDIINstd"></a>
 <figure markdown>
 ![MIDI INの規格。](images/MIDIINstd.png)
-<figcaption>MIDI INの規格<span class="citation" data-cites="規格"></span>。</figcaption>
+<figcaption>図32: MIDI INの規格<span class="citation" data-cites="規格"></span>。</figcaption>
 </figure>
 
-図<a href="#figMIDIINstd" data-reference-type="ref" data-reference="figMIDIINstd">22</a>はMIDI INの規格である[^101]。プルアップ抵抗$`R_{\mathrm{D}}`$とバイパスコンデンサ$`C_{\mathrm{A}}`$は採用するフォトカプラに依存する。
+図<a href="#figMIDIINstd">32</a>はMIDI INの規格である[^101]。プルアップ抵抗$`R_{\mathrm{D}}`$とバイパスコンデンサ$`C_{\mathrm{A}}`$は採用するフォトカプラに依存する。
 
 フォトカプラは5 mA以下で駆動でき、2 $`\mu`$s以下の立ち上がり・立ち下がり時間でなくてはならない。また、MIDI規格書に適合するフォトカプラの例が載っており、NJL-5127D、TLP513、PC-900V、PC-410(K)、PC-910(K)、HCPL-260L、HCPL-261A、HCPL-M600、QCPL-M605#500とされている。
 
@@ -182,13 +194,13 @@ MIDI端子には5ピンのDIN（180$`^\circ`$）を用いる。送受信とも�
 
 さて、設計のために1ページ目の内容を見ると、$`V_{\mathrm{CC}}`$$`=`$<!-- -->5 Vと書いてある。**つまりこのフォトカプラは5 Vで動作する**。また、内部回路図の注に、「8ピンと5ピンの間に、バイパス用のコンデンサ0.1 $`\mu`$Fをつける必要があります。」とある。このようなコンデンサを**パスコン**といい、ノイズ対策などのために付けることがある。なるべくICの電源に近いところに、高周波の性能が良いセラミックコンデンサをつける。
 
+<a id="fig552"></a>
+<figure markdown>
+![TLP552のピン配線図。](images/TLP552_assign.png)
+<figcaption>図33: TLP552のピン配線図。</figcaption>
+</figure>
 
-
-![](images/TLP552_assign.png)
-
-
-
-新しくICを導入する際は必ず**ピン接続図（ピンアサイン）**を確認しよう[^102]。データシートの1ページ目の図（右図<a href="#fig552" data-reference-type="ref" data-reference="fig552">[fig552]</a>）を見ると、TLP552のそれぞれの足に異なる機能がついていることがわかる。また、MIDI INの回路図（図<a href="#figMIDIINstd" data-reference-type="ref" data-reference="figMIDIINstd">22</a>）と見比べると、TLP552の2、3ピンをMIDI信号入力のLEDとして使うべきであるということもわかる。よって、**TLP552の2ピンをMIDI INの4ピンに、TLP552の3ピンをMIDI INの5ピンにつなぐように配線すれば良い**。また出力側も、**6ピンが出力なので、これをArduinoのRXにつなげば良い**。7[^103]、8ピンは5 Vにつないで、5ピンはGNDにつなぐので、あとはプルアップ抵抗$`R_{\mathrm{D}}`$の値を決めれば、MIDI INは実装できる。
+新しくICを導入する際は必ず**ピン接続図（ピンアサイン）**を確認しよう[^102]。データシートの1ページ目の図（右図<a href="#fig552">33</a>）を見ると、TLP552のそれぞれの足に異なる機能がついていることがわかる。また、MIDI INの回路図（図<a href="#figMIDIINstd">32</a>）と見比べると、TLP552の2、3ピンをMIDI信号入力のLEDとして使うべきであるということもわかる。よって、**TLP552の2ピンをMIDI INの4ピンに、TLP552の3ピンをMIDI INの5ピンにつなぐように配線すれば良い**。また出力側も、**6ピンが出力なので、これをArduinoのRXにつなげば良い**。7[^103]、8ピンは5 Vにつないで、5ピンはGNDにつなぐので、あとはプルアップ抵抗$`R_{\mathrm{D}}`$の値を決めれば、MIDI INは実装できる。
 
 **プルアップ抵抗**とは、入力が「浮く」のを防ぐために、スイッチが切られている状態の入力を高電圧に保つための抵抗である。インターネットで調べればいくらでも解説は出てくるのでここでの解説は省略するが、適切なプルアップ抵抗の決め方だけ簡単に解説しておく。
 
@@ -198,14 +210,15 @@ MIDI端子には5ピンのDIN（180$`^\circ`$）を用いる。送受信とも�
 
 したがって、プルアップ抵抗は適切な値を決める必要がある。TLP552のデータシートではプルアップ抵抗は$`R_{\mathrm{L}}`$という記号で表されているので、それに注意してデータシートのグラフ$`V_{\mathrm{O}}-I_{\mathrm{F}}`$を読むと、**入力電流が十分に小さいところでも俊敏に応答する1 k$`\Omega`$から4 k$`\Omega`$の抵抗値が良い**ことがわかる。
 
+<a id="figMIDIIN"></a>
 <figure markdown>
 ![MIDI INの実体配線図。ICは高価で熱に弱いものが多い。そのため、ICは回路に直接はんだ付けせずに、ソケットだけを付ける。実体配線図においてはICがそのまま回路に乗っているが、実際にはんだ付けするのはソケットである。](images/MIDIINshrink-min.png)
-<figcaption>MIDI INの実体配線図。ICは高価で熱に弱いものが多い。そのため、ICは回路に直接はんだ付けせずに、ソケットだけを付ける。実体配線図においてはICがそのまま回路に乗っているが、実際にはんだ付けするのはソケットである。</figcaption>
+<figcaption>図34: MIDI INの実体配線図。ICは高価で熱に弱いものが多い。そのため、ICは回路に直接はんだ付けせずに、ソケットだけを付ける。実体配線図においてはICがそのまま回路に乗っているが、実際にはんだ付けするのはソケットである。</figcaption>
 </figure>
 
-以上の内容を踏まえて、図<a href="#figMIDIIN" data-reference-type="ref" data-reference="figMIDIIN">23</a>でTLP552をフォトカプラとして採用したMIDI INの回路の実体配線図の例を示す。他のフォトカプラを使う場合、ピンアサインが異なったり、推奨されるパスコンの値やプルアップ抵抗の値が異なることがある。また、Arduinoによってはフォトカプラを3.3Vで動かす必要も出てくる。必ずデータシートを確認して、適切な設計をしよう。
+以上の内容を踏まえて、図<a href="#figMIDIIN">34</a>でTLP552をフォトカプラとして採用したMIDI INの回路の実体配線図の例を示す。他のフォトカプラを使う場合、ピンアサインが異なったり、推奨されるパスコンの値やプルアップ抵抗の値が異なることがある。また、Arduinoによってはフォトカプラを3.3Vで動かす必要も出てくる。必ずデータシートを確認して、適切な設計をしよう。
 
-### 電子電気回路部品の紹介
+### 6.4 電子電気回路部品の紹介
 
 MIDIデバイスを作る上で便利な電子回路部品のうち、特に使用頻度が高いものについて、ごく簡単に解説する。
 
@@ -249,20 +262,21 @@ MIDIデバイスを作る上で便利な電子回路部品のうち、特に使�
 
 電流を流すことで、別な回路のスイッチを入れたり切ったりできる。Arduinoでは大きすぎて出力できないような電力の制御や、回路を能動的に「切る」必要があるとき[^105]などに用いる。ただし、リレーの動作にもそこそこの電流が必要なため、**リレードライブ回路**というものを組む必要がある。また、リレー動作にはコイルが用いられているため、大きな逆起電力が生じる。これを吸収するためのダイオードを入れることに注意する。
 
-### フォン端子とその他のインターフェース
+### 6.5 フォン端子とその他のインターフェース
 
-#### フォン端子
+#### 6.5.1 フォン端子
 
+<a id="figPhone"></a>
 <figure markdown>
 ![TSフォンとTRSフォンの概略図。](images/phone.png)
-<figcaption>TSフォンとTRSフォンの概略図。</figcaption>
+<figcaption>図35: TSフォンとTRSフォンの概略図。</figcaption>
 </figure>
 
-MIDIデバイスのインターフェースとして電子楽器用のコントローラを使うことが多いため、ここでフォン端子を紹介する。**フォン端子**は主にアナログオーディオの伝送に使われるが、電子楽器の拡張インターフェースの端子としても使われる。図<a href="#figPhone" data-reference-type="ref" data-reference="figPhone">24</a>にフォン端子の概略図を示す。
+MIDIデバイスのインターフェースとして電子楽器用のコントローラを使うことが多いため、ここでフォン端子を紹介する。**フォン端子**は主にアナログオーディオの伝送に使われるが、電子楽器の拡張インターフェースの端子としても使われる。図<a href="#figPhone">35</a>にフォン端子の概略図を示す。
 
 フォン端子には絶縁体に区切られているいくつかの領域が存在している。この領域が2つのときは、それぞれチップ、スリーブと呼んで、端子を**TSフォン**と呼ぶ。領域が3つあるときは、真ん中の領域をリングと呼んで、端子を**TRSフォン**と呼ぶ。TSフォンを2極、TRSフォンを3極ということもある。イヤホンなどでオーディオを（アンバランスに）接続する場合、モノラルのものは2極、ステレオのものは3極になっていることが多い。ちなみに、マイク付きステレオイヤホンなど、コントローラーを拡張すると4極以上になることもある。
 
-#### その他のインターフェース
+#### 6.5.2 その他のインターフェース
 
 ここでは、電子楽器用のインターフェースを紹介する。
 
@@ -290,7 +304,7 @@ MIDIデバイスのインターフェースとして電子楽器用のコント�
 
 [^100]: <https://www.switch-science.com/catalog/2492/>
 
-[^101]: 元の規格ではフォトカプラ側のパスコンが省略されていたため、図<a href="#figMIDIINstd" data-reference-type="ref" data-reference="figMIDIINstd">22</a>では省略せずに描いた。
+[^101]: 元の規格ではフォトカプラ側のパスコンが省略されていたため、図<a href="#figMIDIINstd">32</a>では省略せずに描いた。
 
 [^102]: TLP552のようなICパッケージのピンは、丸印があるところを1番ピンとして、そこから反時計回りに順番に2番、3番……とピンを識別する。ICによっては、丸印ではなく、ICの上方向（12時の方向）に切り欠きがあって、そこから反時計回りに1番、2番……とすることもある。
 
