@@ -1,5 +1,6 @@
 site_name: エレクトーン演奏におけるMIDIの活用
 site_author: wakmin
+site_url: https://wakmin-oxo.github.io/Electone_and_MIDI_document/
 site_description: エレクトーンのXGサポートとスタイルファイル、MIDIの解説
 repo_url: https://github.com/wakmin-oxo/Electone_and_MIDI_document
 theme:
@@ -27,6 +28,7 @@ markdown_extensions:
   - footnotes
   - tables
   - attr_list
+  - md_in_html
 plugins:
   - search:
       lang:
@@ -36,8 +38,6 @@ extra_javascript:
   - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
 nav:
   - はじめに: index.md
-  - MIDIデータの基礎知識: midi-basics.md
-  - XGサポートの作り方: xg-support.md
-  - スタイルファイルの作り方（ドラム）: style-drums.md
-  - スタイルファイルの作り方（アカンパニメント）*: style-accompaniment.md
+  - MIDIデータの基礎知識とXGサポート: midi-and-xg.md
+  - スタイルファイルの作り方: style-files.md
   - Arduinoを用いたMIDIデバイス製作: arduino-midi.md
