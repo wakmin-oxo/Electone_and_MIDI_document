@@ -78,7 +78,7 @@ MIDIチャンネルメッセージは16の独立した**チャンネル**を持�
 **`CC#00/32` バンクセレクト**  
  
 
-プログラムチェンジで音色の大枠を指定します。バンクの絞り込みは、`CC#00`、`CC#32`の順に行います。XGボイスの音色指定で使います。`CC#00`→`CC#32`→プログラムチェンジの順に送信します。エレクトーンのXGボイスリストは、公式には発表されていません。[株式会社コムコムのデータライブラリ](http://www.comcom2.com/lib/els_ext_xg_voice_list.html)[^17]などで入手できます。
+プログラムチェンジで音色の大枠を指定します。バンクの絞り込みは、`CC#00`、`CC#32`の順に行います。XGボイスの音色指定で使います。`CC#00`→`CC#32`→プログラムチェンジの順に送信します。エレクトーンのXGボイスリストは、公式には発表されていません。[株式会社コムコムのデータライブラリ](https://www.comcom-music.jp/data/els_ext_xg_voice_list.html)[^17]などで入手できます。
 
 **`CC#01` モジュレーション**  
  
@@ -246,7 +246,7 @@ ELS-02シリーズのMIDIリファレンスを参照してください。**エ�
 
 [^16]: <http://quelque.sakura.ne.jp/midi_cc.html>
 
-[^17]: <http://www.comcom2.com/lib/els_ext_xg_voice_list.html>
+[^17]: <https://www.comcom-music.jp/data/els_ext_xg_voice_list.html>
 
 [^18]: <https://ja.wikipedia.org/wiki/ADSR>
 
