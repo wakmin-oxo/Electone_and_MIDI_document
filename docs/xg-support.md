@@ -347,8 +347,8 @@ S00X:SONGNAME = SONG_00X
   S00X:PART_LEAD = OFF 
   S00X:PART_KBP = OFF 
   S00X:PART_CTRL = PLAY 
-  S00X:PART_XG = &lt;#<span style="color:#d32f2f">PLAY</span>#&gt;
-  S00X:MIDFILE = &lt;#<span style="color:#d32f2f">XGS.MID</span>#&gt;
+  S00X:PART_XG = <span style="color:#d32f2f">PLAY</span>
+  S00X:MIDFILE = <span style="color:#d32f2f">XGS.MID</span>
   S00X:BLKFILE_001 = REG_001.B00 
 </code></pre>
 
@@ -357,18 +357,6 @@ S00X:SONGNAME = SONG_00X
 もちろん、XGサポートをELモードで保存していた場合は、Ch.1から4はELボイスで再生できます。それを実際に再生させたいときは、同様に`PART_UK`などを`PLAY`にすることで再生できます。
 
 以上で、XGサポートの製作の全工程は終了です。エレクトーンのMDRで再生して、不具合がないか確認しましょう。
-
-##### 3.2.4.4 EL-Explorerを使ったXGサポートファイルの転送
-
- 
-
-<a id="figELexplorer"></a>
-<figure markdown>
-![EL-Explorerの画面。EL-Explorer公式サイトから引用。](images/ELExplorer.png)
-<figcaption>図10: EL-Explorerの画面。EL-Explorer公式サイトから引用。</figcaption>
-</figure>
-
-上記のように、format 0のSMFをUSBメモリに保存した後、.NAMファイルの書き換えによってエレクトーンで再生できるようにするのが、XGサポートファイルの基本的な利用方法である。さて、このようなUSBメモリにおけるソング構造の編集を簡易に行うことができるアプリケーションとして、すずとも氏が「EL-Explorer」を開発している。[EL-Explorerの公式サイト](https://www.kamekyame.com/el/explorer)[^57]からダウンロードできる。エレクトーンのパネルのように、Windows上で直感的にXGサポートファイルの書き込みや、.NAMファイルの編集などを行うことができる。上述の方法のうち、format 0のSMFを生成した後、USBメモリに保存しに行くところからはEL-Explorerに任せることができる。ぜひ一度お試しいただきたい。
 
 ### 3.3 XG音源特有の仕様
 
@@ -513,8 +501,6 @@ XGボイスにかけることができるエフェクトは、**リバーブ**�
 [^55]: End of Track とは、MIDIデータにおけるトラックの最終時刻です。End of Trackの時刻で、エレクトーンはXGサポートの再生を終了します。
 
 [^56]: ELS_SONG.NAMの拡張子を変更しなくとも、このファイルは開けます。任意のテキストエディタで開けば良いです。ここでは、拡張子の変更をすることで、Windows標準のテキストエディタを呼び出しています。パソコンに詳しくない読者でも編集が行えるようにするためです。
-
-[^57]: <https://www.kamekyame.com/el/explorer>
 
 [^58]: ELボイスにおけるリバーブを思い出しましょう。本体パネル左上に存在するリバーブ音量を押すと、ディスプレイにリバーブ全体設定が現れます。これがエレクトーンにおけるリバーブブロックの設定です。各ボイスセクションは、このリバーブブロックへの送り量（センド）を指定するという操作をするのでした。このように、ELボイスにおけるリバーブは、もともとシステムエフェクトとして存在することがわかります。XGボイスにおけるリバーブは、ELボイスのリバーブブロックをそのまま使用します。そのため、センド量を設定するだけで良いです。
 
