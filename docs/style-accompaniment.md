@@ -27,12 +27,12 @@
 
 前の章では、メイン・アドドラムをDominoで打ち込む方法を解説しました。多くのアレンジでは、前の章の内容で十分だと考えています。更に「強い」アレンジを志す人は、自分でアカンパニメントを編集したいと考えたことがあるでしょう。そこでこの章では、アカンパニメントをスタイルファイルに入れる方法を解説します。アカンパニメントとは、「プレイヤーが演奏しているコードを検出して、伴奏パターンを変更する」機能です[^80][^81][^82]。
 
-アカンパニメントでは、演奏されているコードに対応して、打ち込んでおいたMIDIの発音内容が変わります。この「MIDIのリアルタイム読み替え」にはルールがあります。そのルールを記述したものが、**Channel Table(Ctab)**です。また、Ctabが書かれているスタイルファイルの部分を**CASMセクション**と呼びます。図<a href="#figcasmoverall">23</a>は、MIDIセクションとCASMセクションがどのように関わっているかを示した概念図です。スタイルでは、打ち込んだMIDIがそのまま再生されるわけではありません。必ずCASMセクションのCtabを通り、その命令と演奏内容に従って音が読み替えられて再生されます。
+アカンパニメントでは、演奏されているコードに対応して、打ち込んでおいたMIDIの発音内容が変わります。この「MIDIのリアルタイム読み替え」にはルールがあります。そのルールを記述したものが、**Channel Table(Ctab)**です。また、Ctabが書かれているスタイルファイルの部分を**CASMセクション**と呼びます。図<a href="#figcasmoverall">22</a>は、MIDIセクションとCASMセクションがどのように関わっているかを示した概念図です。スタイルでは、打ち込んだMIDIがそのまま再生されるわけではありません。必ずCASMセクションのCtabを通り、その命令と演奏内容に従って音が読み替えられて再生されます。
 
 <a id="figcasmoverall"></a>
 <figure markdown>
 ![CtabとCASMセクションの理解のための概念図。この図のCtabに書かれている様々なルールは一例である。](images/CASM_overall.png)
-<figcaption>図23: CtabとCASMセクションの理解のための概念図。この図のCtabに書かれている様々なルールは一例である。</figcaption>
+<figcaption>図22: CtabとCASMセクションの理解のための概念図。この図のCtabに書かれている様々なルールは一例である。</figcaption>
 </figure>
 
 実は、前の章で解説したメイン・アドドラムも例外ではありません。Ch.9とCh.10に打ち込まれたドラムは、メイン・アドドラムとして読み込まれて再生されます。その際に使われるのが、デフォルトのCASMセクションです。このCASMセクションは、エレクトーンが自動で補完します。中には「Ch.9, 10は音高の読み替えをしない」というCtabが書かれています。スタイルのMIDIセクションは、CASMセクションなしに再生することはできません。
@@ -79,12 +79,12 @@ MIDIセクションで記述したパターンの基準となるコードを指�
 
 ほとんどの場合、C.R. / C.T.はデフォルトの\(\textrm{C}_{\textrm{M7}}\)で事足ります。**C.R. / C.T.は変更せず、フレーズは\(\textrm{C}_{\textrm{M7}}\)のときに正しく鳴るように打ち込む**と良いでしょう。もちろん、C.R. / C.T.を変更し、フレーズをそのコード基準に書いても構いません。
 
-指定できるコードタイプと、推奨ノートの一覧を図<a href="#figChordtype">24</a>に示します。
+指定できるコードタイプと、推奨ノートの一覧を図<a href="#figChordtype">23</a>に示します。
 
 <a id="figChordtype"></a>
 <figure markdown>
 ![C.R.=Cのときのコードタイプと推奨ノート一覧。](images/ChordType.png)
-<figcaption>図24: C.R.<span class="math inline">=</span>Cのときのコードタイプと推奨ノート一覧<span class="citation" data-cites="PSR"></span>。</figcaption>
+<figcaption>図23: C.R.<span class="math inline">=</span>Cのときのコードタイプと推奨ノート一覧<span class="citation" data-cites="PSR"></span>。</figcaption>
 </figure>
 
 #### 5.2.3 NTR
@@ -94,17 +94,17 @@ MIDIセクションで記述したパターンの基準となるコードを指�
 **Root Trans**  
  
 
-図<a href="#figRTRF">25</a>左のように、音高変換の際に転回しないで、元のパターンの音程を保とうとします。普通、メロディラインがあるパートにRoot Transを設定します。
+図<a href="#figRTRF">24</a>左のように、音高変換の際に転回しないで、元のパターンの音程を保とうとします。普通、メロディラインがあるパートにRoot Transを設定します。
 
 **Root Fixed**  
  
 
-図<a href="#figRTRF">25</a>右のように、音高変換の際にできるだけ元の音域から離れないように、転回形を用います。普通、コードパートにRoot Fixedを設定します。また、ドラムパートもRoot Fixedを設定します。
+図<a href="#figRTRF">24</a>右のように、音高変換の際にできるだけ元の音域から離れないように、転回形を用います。普通、コードパートにRoot Fixedを設定します。また、ドラムパートもRoot Fixedを設定します。
 
 <a id="figRTRF"></a>
 <figure markdown>
 ![Root TransとRoot Fixedの違い。より引用。](images/RTRF.png)
-<figcaption>図25: Root TransとRoot Fixedの違い。<span class="citation" data-cites="PSR"></span>より引用。</figcaption>
+<figcaption>図24: Root TransとRoot Fixedの違い。<span class="citation" data-cites="PSR"></span>より引用。</figcaption>
 </figure>
 
 #### 5.2.4 NTT
@@ -138,12 +138,12 @@ MIDIセクションで記述したパターンの基準となるコードを指�
 
 #### 5.2.5 Highest Key (H.K.)
 
-H.K.より高い音をルートに持つ和音が演奏されると、和音全てを1オクターブ下げて再生します（図<a href="#fighighkey">26</a>）。**H.K.は［NTR\(=\)Root Trans］のときのみ有効になります**。
+H.K.より高い音をルートに持つ和音が演奏されると、和音全てを1オクターブ下げて再生します（図<a href="#fighighkey">25</a>）。**H.K.は［NTR\(=\)Root Trans］のときのみ有効になります**。
 
 <a id="fighighkey"></a>
 <figure markdown>
 ![Highest Keyの機能説明。](images/highkey.png)
-<figcaption>図26: Highest Keyの機能説明<span class="citation" data-cites="PSR"></span>。</figcaption>
+<figcaption>図25: Highest Keyの機能説明<span class="citation" data-cites="PSR"></span>。</figcaption>
 </figure>
 
 #### 5.2.6 Low Limit / High Limit (L.L. / H.L.)
@@ -218,21 +218,21 @@ Muteは、特定のコードが判定されたときにチャンネルをミュ�
 <a id="figCasmCreate"></a>
 <figure markdown>
 ![CasmEditの最初のウィンドウ。スタイルファイルを開いた後の画面。メニューバーの「Create CASM Section」でCASMセクションを作ることができる。CASMセクションがある場合は、右上の「CASM」ボタンで次のウィンドウに遷移できる。](images/CasmCreate.png)
-<figcaption>図27: CasmEditの最初のウィンドウ。スタイルファイルを開いた後の画面。メニューバーの「Create CASM Section」でCASMセクションを作ることができる。CASMセクションがある場合は、右上の「CASM」ボタンで次のウィンドウに遷移できる。</figcaption>
+<figcaption>図26: CasmEditの最初のウィンドウ。スタイルファイルを開いた後の画面。メニューバーの「Create CASM Section」でCASMセクションを作ることができる。CASMセクションがある場合は、右上の「CASM」ボタンで次のウィンドウに遷移できる。</figcaption>
 </figure>
 
 いよいよCASMセクションの具体的な編集方法の解説に移ります。まず、Dominoで書き出したSMF（拡張子は「.sty」）をCasmEditで開きます。ドラッグアンドドロップで構いません。そうすると、そのSMFのMIDIイベントのリストが表示されます。ちなみに、この画面では、Dominoのイベントリストと同じようにMIDIデータの直打ちができます。ヤマハのスタイル楽器に特化したエディットが可能です。ですが、本稿ではこのエディタは使用せず、CASMセクションの編集のみを行います。
 
-CASMセクションの編集を行うには、当然ながら、ファイルにCASMセクションが存在しないといけません。しかし、Dominoで作成されたSMFには、CASMセクションがありません。まず、CasmEditでデフォルトのCASMセクションをファイルに結合する必要があります。メニューバーの「Create」\(\rightarrow\)「Create CASM Section F4」を選択します。新しく現れたウィンドウの「Create CASM」ボタンを押すと、CASMセクションが作られます。同時に、CASM編集のウィンドウ「CASM Editor...」が現れます。なお、このウィンドウを誤って消してしまった場合でも、呼び出し直すことができます。最初のウィンドウ上部にある「CASM」ボタンを押してください（図<a href="#figCasmCreate">27</a>）。
+CASMセクションの編集を行うには、当然ながら、ファイルにCASMセクションが存在しないといけません。しかし、Dominoで作成されたSMFには、CASMセクションがありません。まず、CasmEditでデフォルトのCASMセクションをファイルに結合する必要があります。メニューバーの「Create」\(\rightarrow\)「Create CASM Section F4」を選択します。新しく現れたウィンドウの「Create CASM」ボタンを押すと、CASMセクションが作られます。同時に、CASM編集のウィンドウ「CASM Editor...」が現れます。なお、このウィンドウを誤って消してしまった場合でも、呼び出し直すことができます。最初のウィンドウ上部にある「CASM」ボタンを押してください（図<a href="#figCasmCreate">26</a>）。
 
 さて、CASMセクション編集ウィンドウの解説をします。CASMセクション編集ウィンドウでは、Ctabを編集できます。ウィンドウ下半分のリストで、「Section」はセクションパターンを示します。「Tr」は入力チャンネルを示しています。「Name」は英字8文字まででつけることができますが、編集しないほうが無難です。「Section」「Tr」「Name」の3つを見て、編集すべきCtabを特定します。そのCtabをクリックすれば、編集を開始できます。
 
-編集すべきCtabをクリックして選択状態にすれば、ウィンドウ上半分でパラメータを編集できます。また、ウィンドウ下半分のリストの該当する部分をダブルクリックすることでも編集可能です。特にCnttの設定では、番号で指定するのは実質的に不可能です[^95]。リストのCntt欄をダブルクリックして指定します（図<a href="#figCasmEdit">28</a>）。
+編集すべきCtabをクリックして選択状態にすれば、ウィンドウ上半分でパラメータを編集できます。また、ウィンドウ下半分のリストの該当する部分をダブルクリックすることでも編集可能です。特にCnttの設定では、番号で指定するのは実質的に不可能です[^95]。リストのCntt欄をダブルクリックして指定します（図<a href="#figCasmEdit">27</a>）。
 
 <a id="figCasmEdit"></a>
 <figure markdown>
 ![CASMセクション編集ウィンドウ。Ctabを選択してから、図の点線囲み部分でパラメータを指定します。または、Ctabのリストの該当部分を直接ダブルクリックしても編集できます。](images/CasmEdit.png)
-<figcaption>図28: CASMセクション編集ウィンドウ。Ctabを選択してから、図の点線囲み部分でパラメータを指定します。または、Ctabのリストの該当部分を直接ダブルクリックしても編集できます。</figcaption>
+<figcaption>図27: CASMセクション編集ウィンドウ。Ctabを選択してから、図の点線囲み部分でパラメータを指定します。または、Ctabのリストの該当部分を直接ダブルクリックしても編集できます。</figcaption>
 </figure>
 
 #### 5.3.3 CASMセクションの保存とバックアップ
