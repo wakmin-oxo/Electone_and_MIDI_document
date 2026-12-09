@@ -44,8 +44,8 @@
 
 <a id="figELUSB"></a>
 <figure markdown>
-![エレクトーンのTO HOST端子とパソコンを接続する。エレクトーンとはUSBでMIDIをやりとりできる。画像はヤマハQ&amp;Aサイトより引用。](images/usbtypeab.png)
-<figcaption>図3: エレクトーンのTO HOST端子とパソコンを接続する。エレクトーンとはUSBでMIDIをやりとりできる。画像は<a href="https://yamaha.custhelp.com/app/answers/detail/a_id/1316/related/1">ヤマハQ&amp;Aサイト</a>より引用。</figcaption>
+![エレクトーンのTO HOST端子とパソコンを接続します。エレクトーンとはUSBでMIDIをやりとりできます。画像はヤマハQ&amp;Aサイトより引用。](images/usbtypeab.png)
+<figcaption>図3: エレクトーンのTO HOST端子とパソコンを接続します。エレクトーンとはUSBでMIDIをやりとりできます。画像は<a href="https://yamaha.custhelp.com/app/answers/detail/a_id/1316/related/1">ヤマハQ&amp;Aサイト</a>より引用。</figcaption>
 </figure>
 
 ##### 3.1.2.2 音源定義ファイルの導入
