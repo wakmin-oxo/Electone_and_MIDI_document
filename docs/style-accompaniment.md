@@ -129,7 +129,7 @@ MIDIセクションで記述したパターンの基準となるコードを指�
 **BASS**  
  
 
-ベース向けの音高変換を行います。CnttでのBass On付きの「MELODY + Bass」と同じ。公式の設定では、［NTT\(=\)BASS］は使いません。［NTT\(=\)未指定］かつ［Cntt\(=\)Bass OnのMELODY + Bass］とします。
+ベース向けの音高変換を行います。CnttでBass Onを付けた「MELODY + Bass」と同じです。公式の設定では、［NTT\(=\)BASS］は使いません。［NTT\(=\)未指定］かつ［Cntt\(=\)Bass OnのMELODY + Bass］とします。
 
 **その他のスケール**  
  
